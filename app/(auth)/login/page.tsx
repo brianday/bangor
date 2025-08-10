@@ -10,7 +10,7 @@ export default function LoginPage() {
   async function sendLink(e: React.FormEvent) {
     e.preventDefault()
     if (code) localStorage.setItem('invite_code', code)
-    const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin } })
+    const { error } = await supabase.auth.signInWithOtp({email,options: { emailRedirectTo: `${window.location.origin}/login`  } })
     if (error) alert(error.message); else setSent(true)
   }
 
